@@ -1,0 +1,2135 @@
+{
+  "app": "champion-catalogue",
+  "version": 1,
+  "exported": "2026-12-15T04:10:58.576Z",
+  "customTags": [
+    "Sustain",
+    "Midrange",
+    "Assassin",
+    "Tank",
+    "Control",
+    "Artillery"
+  ],
+  "tagIcons": {
+    "Artillery": "marksman",
+    "Assassin": "slayer",
+    "Control": "mage",
+    "Midrange": "fighter",
+    "Sustain": "controller",
+    "Tank": "tank"
+  },
+  "champs": {
+    "Aatrox": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Sustain",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Ahri": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Akali": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Akshan": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Assassin",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Alistar": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Ambessa": {
+      "lanes": [
+        "Top",
+        "Jungle",
+        "Mid"
+      ],
+      "tags": [
+        "Assassin",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Amumu": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Anivia": {
+      "lanes": [
+        "Mid",
+        "Bot",
+        "Support",
+        "Top"
+      ],
+      "tags": [
+        "Control"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Annie": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Control"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Aphelios": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Ashe": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "AurelionSol": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Aurora": {
+      "lanes": [
+        "Mid",
+        "Top"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Azir": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Bard": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Belveth": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Blitzcrank": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Tank",
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Brand": {
+      "lanes": [
+        "Bot",
+        "Support"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Braum": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Briar": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Midrange",
+        "Sustain",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Caitlyn": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Control",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Camille": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Assassin",
+        "Midrange",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Cassiopeia": {
+      "lanes": [
+        "Mid",
+        "Top",
+        "Bot"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Chogath": {
+      "lanes": [
+        "Top",
+        "Jungle",
+        "Bot",
+        "Mid"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Corki": {
+      "lanes": [
+        "Bot",
+        "Mid"
+      ],
+      "tags": [
+        "Midrange",
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Darius": {
+      "lanes": [
+        "Top",
+        "Jungle",
+        "Mid"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Diana": {
+      "lanes": [
+        "Mid",
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "DrMundo": {
+      "lanes": [
+        "Top",
+        "Jungle"
+      ],
+      "tags": [
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Draven": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Ekko": {
+      "lanes": [
+        "Jungle",
+        "Mid"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Elise": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Evelynn": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Ezreal": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Artillery",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Fiddlesticks": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Sustain",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Fiora": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Engage",
+        "Disengage"
+      ]
+    },
+    "Fizz": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Galio": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Disengage",
+        "Engage"
+      ]
+    },
+    "Gangplank": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Garen": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Gnar": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Gragas": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Disengage",
+        "Engage"
+      ]
+    },
+    "Graves": {
+      "lanes": [
+        "Jungle",
+        "Top"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Gwen": {
+      "lanes": [
+        "Top",
+        "Jungle"
+      ],
+      "tags": [
+        "Tank",
+        "Sustain",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Hecarim": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Heimerdinger": {
+      "lanes": [
+        "Top",
+        "Bot",
+        "Support"
+      ],
+      "tags": [
+        "Artillery",
+        "Control"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Hwei": {
+      "lanes": [
+        "Mid",
+        "Bot"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Illaoi": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Midrange",
+        "Sustain",
+        "Tank"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Irelia": {
+      "lanes": [
+        "Mid",
+        "Top"
+      ],
+      "tags": [
+        "Assassin",
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Ivern": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Sustain",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Janna": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "JarvanIV": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange",
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Jax": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Jayce": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Jhin": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange",
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Jinx": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange",
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "KSante": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Kaisa": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Assassin",
+        "Artillery",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke",
+        "Engage"
+      ]
+    },
+    "Kalista": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Karma": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Artillery",
+        "Sustain"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Karthus": {
+      "lanes": [],
+      "tags": [
+        "Artillery",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke",
+        "Disengage"
+      ]
+    },
+    "Kassadin": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Assassin",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Katarina": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Kayle": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Kayn": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank",
+        "Sustain",
+        "Assassin"
+      ],
+      "styles": [
+        "Engage",
+        "Disengage"
+      ]
+    },
+    "Kennen": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Khazix": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin",
+        "Artillery"
+      ],
+      "styles": [
+        "Poke",
+        "Engage"
+      ]
+    },
+    "Kindred": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Kled": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "KogMaw": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Artillery",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Leblanc": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage",
+        "Poke"
+      ]
+    },
+    "LeeSin": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Leona": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Lillia": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Lissandra": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Control"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Locke": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Lucian": {
+      "lanes": [
+        "Bot",
+        "Mid"
+      ],
+      "tags": [
+        "Assassin",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Lulu": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Lux": {
+      "lanes": [
+        "Mid",
+        "Support",
+        "Bot"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Malphite": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Malzahar": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Maokai": {
+      "lanes": [
+        "Top",
+        "Jungle"
+      ],
+      "tags": [
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "MasterYi": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Mel": {
+      "lanes": [
+        "Mid",
+        "Bot"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Milio": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "MissFortune": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Artillery",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Mordekaiser": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Morgana": {
+      "lanes": [
+        "Support",
+        "Mid"
+      ],
+      "tags": [
+        "Sustain",
+        "Control"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Naafiri": {
+      "lanes": [
+        "Mid",
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Nami": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Nasus": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Sustain",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Nautilus": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Neeko": {
+      "lanes": [
+        "Support",
+        "Mid"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke",
+        "Engage"
+      ]
+    },
+    "Nidalee": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Poke",
+        "Engage"
+      ]
+    },
+    "Nilah": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Nocturne": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Midrange",
+        "Assassin",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Nunu": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Olaf": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange",
+        "Sustain"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Orianna": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Control"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Ornn": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Pantheon": {
+      "lanes": [
+        "Top",
+        "Support"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Poppy": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Pyke": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Qiyana": {
+      "lanes": [
+        "Mid",
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Quinn": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Engage",
+        "Poke"
+      ]
+    },
+    "Rakan": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Rammus": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "RekSai": {
+      "lanes": [
+        "Jungle",
+        "Top"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Rell": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Renata": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Renekton": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Sustain",
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Rengar": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Riven": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange",
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Rumble": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Artillery",
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Ryze": {
+      "lanes": [
+        "Mid",
+        "Bot"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Samira": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Sejuani": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Senna": {
+      "lanes": [
+        "Support",
+        "Bot"
+      ],
+      "tags": [
+        "Midrange",
+        "Sustain"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Seraphine": {
+      "lanes": [
+        "Support",
+        "Bot",
+        "Mid"
+      ],
+      "tags": [
+        "Sustain",
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Sett": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage",
+        "Engage"
+      ]
+    },
+    "Shaco": {
+      "lanes": [
+        "Support",
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin",
+        "Control"
+      ],
+      "styles": [
+        "Poke",
+        "Engage"
+      ]
+    },
+    "Shen": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Shyvana": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Singed": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Control"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Sion": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Sivir": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Skarner": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Smolder": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange",
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Sona": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Sustain"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Soraka": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Sustain"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Swain": {
+      "lanes": [
+        "Mid",
+        "Support"
+      ],
+      "tags": [
+        "Sustain",
+        "Tank"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Sylas": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Assassin",
+        "Sustain",
+        "Midrange",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Syndra": {
+      "lanes": [
+        "Mid",
+        "Bot"
+      ],
+      "tags": [
+        "Control",
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "TahmKench": {
+      "lanes": [
+        "Support",
+        "Top"
+      ],
+      "tags": [
+        "Tank"
+      ],
+      "styles": [
+        "Engage",
+        "Disengage"
+      ]
+    },
+    "Taliyah": {
+      "lanes": [
+        "Mid",
+        "Jungle",
+        "Bot"
+      ],
+      "tags": [
+        "Midrange",
+        "Control"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Talon": {
+      "lanes": [
+        "Mid",
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Taric": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Teemo": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Control"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Thresh": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Tank",
+        "Control"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Tristana": {
+      "lanes": [
+        "Bot",
+        "Mid"
+      ],
+      "tags": [
+        "Midrange",
+        "Assassin"
+      ],
+      "styles": [
+        "Disengage",
+        "Engage"
+      ]
+    },
+    "Trundle": {
+      "lanes": [],
+      "tags": [
+        "Artillery",
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Tryndamere": {
+      "lanes": [
+        "Top",
+        "Mid"
+      ],
+      "tags": [
+        "Assassin",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "TwistedFate": {
+      "lanes": [
+        "Mid"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Twitch": {
+      "lanes": [
+        "Bot",
+        "Mid"
+      ],
+      "tags": [
+        "Assassin",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke",
+        "Engage"
+      ]
+    },
+    "Udyr": {
+      "lanes": [
+        "Jungle",
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Sustain",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Urgot": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Varus": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Artillery",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Vayne": {
+      "lanes": [
+        "Bot",
+        "Top"
+      ],
+      "tags": [
+        "Midrange",
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Veigar": {
+      "lanes": [
+        "Mid",
+        "Bot"
+      ],
+      "tags": [
+        "Control"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Velkoz": {
+      "lanes": [
+        "Bot",
+        "Mid",
+        "Support"
+      ],
+      "tags": [
+        "Artillery",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Vex": {
+      "lanes": [],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Disengage",
+        "Poke",
+        "Engage"
+      ]
+    },
+    "Vi": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank",
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Viego": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Viktor": {
+      "lanes": [
+        "Mid",
+        "Bot"
+      ],
+      "tags": [
+        "Control",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Vladimir": {
+      "lanes": [
+        "Mid",
+        "Bot",
+        "Top"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Volibear": {
+      "lanes": [
+        "Top",
+        "Jungle"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Warwick": {
+      "lanes": [
+        "Jungle",
+        "Top"
+      ],
+      "tags": [
+        "Sustain",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "MonkeyKing": {
+      "lanes": [
+        "Jungle",
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Xayah": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Xerath": {
+      "lanes": [
+        "Support",
+        "Bot",
+        "Mid"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "XinZhao": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Midrange",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Yasuo": {
+      "lanes": [
+        "Mid",
+        "Bot"
+      ],
+      "tags": [
+        "Assassin",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Yone": {
+      "lanes": [
+        "Mid",
+        "Top"
+      ],
+      "tags": [
+        "Assassin",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Yorick": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Yunara": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Yuumi": {
+      "lanes": [
+        "Support"
+      ],
+      "tags": [
+        "Sustain"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Zaahen": {
+      "lanes": [
+        "Top"
+      ],
+      "tags": [
+        "Sustain",
+        "Tank",
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "Zac": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Zed": {
+      "lanes": [
+        "Mid",
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Poke",
+        "Engage"
+      ]
+    },
+    "Zeri": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Ziggs": {
+      "lanes": [
+        "Bot",
+        "Mid"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Zilean": {
+      "lanes": [
+        "Support",
+        "Mid"
+      ],
+      "tags": [
+        "Sustain"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Zoe": {
+      "lanes": [
+        "Mid",
+        "Support"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Zyra": {
+      "lanes": [
+        "Support",
+        "Bot",
+        "Mid",
+        "Jungle",
+        "Top"
+      ],
+      "tags": [
+        "Control"
+      ],
+      "styles": [
+        "Disengage",
+        "Poke"
+      ]
+    }
+  }
+}
