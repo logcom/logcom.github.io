@@ -213,8 +213,7 @@ function matches(c){
   const d=state.champs[c.id]||{lanes:[],tags:[],styles:[]};
   if(F.q&&!norm(c.name).includes(F.q))return false;
   if(F.untagged&&(d.lanes.length||d.tags.length||d.styles.length))return false;
-  if(F.lanes.size&&!d.lanes.some(l=>F.lanes.has(l)))return false;
-  const checks=[...[...F.styles].map(x=>d.styles.includes(x)),...[...F.tags].map(t=>d.tags.includes(t))];
+  const checks=[...[...F.lanes].map(l=>d.lanes.includes(l)),...[...F.styles].map(x=>d.styles.includes(x)),...[...F.tags].map(t=>d.tags.includes(t))];
   if(checks.length&&!(F.mode==='all'?checks.every(Boolean):checks.some(Boolean)))return false;
   return true;
 }
@@ -248,7 +247,7 @@ function renderTags(){
     box.append(b);
   }
   if(!tags.length)box.append(mk('span','',"No tags yet. Open any champion to create your first one.",{style:'color:var(--muted);font-size:.85rem'}));
-  if(F.styles.size+F.tags.size>1){
+  if(F.lanes.size+F.styles.size+F.tags.size>1){
     const m=mk('span','mode');
     for(const [k,lbl] of [['all','Match all'],['any','Match any']]){
       const b=mk('button','',lbl,{'aria-pressed':F.mode===k});

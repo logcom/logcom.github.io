@@ -1,4 +1,4 @@
-const V = 'v3';
+const V = 'v4';
 const SHELL = 'shell-' + V;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'default-tags.json'];
 
