@@ -498,30 +498,21 @@ $('export').onclick=()=>{
 $('import').onclick=()=>$('file').click();
 function askReplace(n,label){
   return new Promise(resolve=>{
-    const dlg=$('replacedialog');let choice=null;
-    $('rptext').textContent=`${label}: ${n} champion${n===1?'':'s'}. Yes replaces your current tags with them. No keeps your tags and merges them in. Close this window to cancel.`;
-    const finish=v=>{choice=v;dlg.close()};
-    $('rpyes').onclick=()=>finish('replace');
-    $('rpno').onclick=()=>finish('merge');
+    const dlg=$('replacedialog');let ok=false;
+    $('rptext').textContent=`${label}: ${n} champion${n===1?'':'s'}. Yes replaces all your current tags with them. No cancels the import.`;
+    $('rpyes').onclick=()=>{ok=true;dlg.close()};
+    $('rpno').onclick=()=>dlg.close();
     dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-    dlg.addEventListener('close',()=>resolve(choice),{once:true});
+    dlg.addEventListener('close',()=>resolve(ok),{once:true});
     dlg.showModal();
   });
 }
 async function applyImport(inc,label){
   const n=Object.keys(inc.champs).length;
   if(!n&&!inc.customTags.length){toast('That file has no tags in it.');return}
-  const choice=await askReplace(n,label);
-  if(!choice)return;
-  const replace=choice==='replace';
-  if(replace){state=inc}else{
-    state.customTags=[...new Set([...state.customTags,...inc.customTags])];
-    state.tagIcons={...inc.tagIcons,...state.tagIcons};
-    for(const [id,d] of Object.entries(inc.champs)){
-      const m=data(id);m.lanes=[...new Set([...m.lanes,...d.lanes])];m.tags=[...new Set([...m.tags,...d.tags])];m.styles=[...new Set([...m.styles,...d.styles])];
-    }
-  }
-  save();renderAll();toast(replace?'Tags replaced':'Tags merged');
+  if(!await askReplace(n,label))return;
+  state=inc;
+  save();renderAll();toast('Tags replaced');
 }
 $('file').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
