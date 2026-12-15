@@ -180,6 +180,12 @@ dialog::backdrop{background:#010a13cc}
   <div class="dfoot"><button class="icon-btn" id="clearchamp">Clear this champion</button><button class="primary" id="done">Done</button></div>
 </dialog>
 
+<dialog id="replacedialog" aria-labelledby="rph">
+  <div class="dhead"><h2 id="rph">Replace all tags?</h2></div>
+  <div class="dbody"><p id="rptext" style="margin:0;line-height:1.5"></p></div>
+  <div class="dfoot"><button class="icon-btn" id="rpno">No</button><button class="primary" id="rpyes">Yes</button></div>
+</dialog>
+
 <dialog id="cpdialog" aria-labelledby="cph">
   <div class="dhead"><h2 id="cph">Counterpick Calculator</h2></div>
   <div class="dbody">
@@ -490,10 +496,24 @@ $('export').onclick=()=>{
   toast('Exported champion-tags.json');
 };
 $('import').onclick=()=>$('file').click();
-function applyImport(inc){
+function askReplace(n,label){
+  return new Promise(resolve=>{
+    const dlg=$('replacedialog');let choice=null;
+    $('rptext').textContent=`${label}: ${n} champion${n===1?'':'s'}. Yes replaces your current tags with them. No keeps your tags and merges them in. Close this window to cancel.`;
+    const finish=v=>{choice=v;dlg.close()};
+    $('rpyes').onclick=()=>finish('replace');
+    $('rpno').onclick=()=>finish('merge');
+    dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+    dlg.addEventListener('close',()=>resolve(choice),{once:true});
+    dlg.showModal();
+  });
+}
+async function applyImport(inc,label){
   const n=Object.keys(inc.champs).length;
   if(!n&&!inc.customTags.length){toast('That file has no tags in it.');return}
-  const replace=confirm(`Import ${n} champions.\n\nOK = replace your current tags\nCancel = merge with your current tags`);
+  const choice=await askReplace(n,label);
+  if(!choice)return;
+  const replace=choice==='replace';
   if(replace){state=inc}else{
     state.customTags=[...new Set([...state.customTags,...inc.customTags])];
     state.tagIcons={...inc.tagIcons,...state.tagIcons};
@@ -507,7 +527,7 @@ $('file').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   let inc;
   try{inc=clean(JSON.parse(await f.text()))}catch(err){toast('That file is not a valid tag export.');return}
-  applyImport(inc);
+  applyImport(inc,'This file');
 };
 $('logcom').onclick=async()=>{
   let r;
@@ -515,7 +535,7 @@ $('logcom').onclick=async()=>{
   if(!r.ok){toast("logcom_tags.json was not found next to the app.");return}
   let inc;
   try{inc=clean(await r.json())}catch(err){toast('logcom_tags.json is not a valid tag export.');return}
-  applyImport(inc);
+  applyImport(inc,"logcom's tags");
 };
 
 /* ---------- search ---------- */
