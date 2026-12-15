@@ -212,7 +212,7 @@ const STORE='lolCatalogue.v1', CCACHE='lolCatalogue.champs';
 const DD='https://ddragon.leagueoflegends.com';
 let state={champs:{},customTags:[],tagIcons:{}};
 let champs=[], version='';
-const F={lanes:new Set(),styles:new Set(),tags:new Set(),mode:'all',untagged:false,q:'',rank:null};
+const F={lanes:new Set(),styles:new Set(),tags:new Set(),mode:'all',laneMode:'all',untagged:false,q:'',rank:null};
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const data=id=>state.champs[id]||(state.champs[id]={lanes:[],tags:[],styles:[]});
@@ -268,7 +268,9 @@ function matches(c){
   const d=state.champs[c.id]||{lanes:[],tags:[],styles:[]};
   if(F.q&&!norm(c.name).includes(F.q))return false;
   if(F.untagged&&(d.lanes.length||d.tags.length||d.styles.length))return false;
-  const checks=[...[...F.lanes].map(l=>d.lanes.includes(l)),...[...F.styles].map(x=>d.styles.includes(x)),...[...F.tags].map(t=>d.tags.includes(t))];
+  const lc=[...F.lanes].map(l=>d.lanes.includes(l));
+  if(lc.length&&!(F.laneMode==='all'?lc.every(Boolean):lc.some(Boolean)))return false;
+  const checks=[...[...F.styles].map(x=>d.styles.includes(x)),...[...F.tags].map(t=>d.tags.includes(t))];
   if(checks.length&&!(F.mode==='all'?checks.every(Boolean):checks.some(Boolean)))return false;
   return true;
 }
@@ -287,6 +289,14 @@ function renderLanes(){
     const b=mk('button','lane',l,{'aria-pressed':F.lanes.has(l)});
     b.onclick=()=>{F.lanes.has(l)?F.lanes.delete(l):F.lanes.add(l);renderAll()};
     box.append(b);
+  }
+  if(F.lanes.size>1){
+    const m=mk('span','mode',null,{title:'How the selected lanes combine',style:'align-self:center;flex:0 0 auto;margin-left:4px'});
+    for(const [k,lbl] of [['all','Match all'],['any','Match any']]){
+      const b=mk('button','',lbl,{'aria-pressed':F.laneMode===k});
+      b.onclick=()=>{F.laneMode=k;renderAll()};m.append(b);
+    }
+    box.append(m);
   }
 }
 function renderTags(){
@@ -307,7 +317,7 @@ function renderTags(){
     box.append(b);
   }
   if(!tags.length)box.append(mk('span','',"No tags yet. Open any champion to create your first one.",{style:'color:var(--muted);font-size:.85rem'}));
-  if(F.lanes.size+F.styles.size+F.tags.size>1){
+  if(F.styles.size+F.tags.size>1){
     const m=mk('span','mode');
     for(const [k,lbl] of [['all','Match all'],['any','Match any']]){
       const b=mk('button','',lbl,{'aria-pressed':F.mode===k});
@@ -317,7 +327,7 @@ function renderTags(){
   }
   if(F.lanes.size||F.styles.size||F.tags.size||F.untagged||F.q){
     const c=mk('button','linkbtn','Clear filters');
-    c.onclick=()=>{F.rank=null;F.lanes.clear();F.styles.clear();F.tags.clear();F.untagged=false;F.q='';$('q').value='';renderAll()};
+    c.onclick=()=>{clearRank();F.lanes.clear();F.styles.clear();F.tags.clear();F.untagged=false;F.q='';$('q').value='';renderAll()};
     box.append(c);
   }
 }
@@ -526,7 +536,7 @@ function markPicked(){document.querySelectorAll('.tile[data-id]').forEach(t=>t.c
 function pick(id){
   const have=draft.slots.indexOf(id);
   if(have>=0&&have!==selSlot){toast(`${champs.find(c=>c.id===id).name} is already in the draft.`);return}
-  draft.slots[selSlot]=id;selSlot=null;F.rank=null;saveDraft();renderAll();
+  draft.slots[selSlot]=id;selSlot=null;clearRank();saveDraft();renderAll();
 }
 function renderDraft(){
   document.body.classList.toggle('live',draft.open);
@@ -546,7 +556,7 @@ function renderDraft(){
       box.append(slot);
       if(c){
         const x=mk('button','slotx','×',{'aria-label':`Remove ${c.name}`,title:'Remove'});
-        x.onclick=e=>{e.stopPropagation();draft.slots[idx]=null;F.rank=null;saveDraft();renderAll()};
+        x.onclick=e=>{e.stopPropagation();draft.slots[idx]=null;clearRank();saveDraft();renderAll()};
         box.append(x);
       }
       wrap.append(box,mk('span','nm',c?c.name:''));
@@ -558,7 +568,7 @@ function renderDraft(){
 $('live').onclick=()=>{draft.open=!draft.open;selSlot=null;saveDraft();renderDraft()};
 $('clearDraft').onclick=()=>{
   if(draft.slots.some(Boolean)&&!confirm('Clear all picks from the live draft?'))return;
-  draft.slots.fill(null);selSlot=null;F.rank=null;saveDraft();renderAll();
+  draft.slots.fill(null);selSlot=null;clearRank();saveDraft();renderAll();
 };
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&selSlot!==null&&!document.querySelector('dialog[open]')){selSlot=null;renderDraft()}
@@ -575,6 +585,7 @@ const THEME_RULES={Engage:{Disengage:1,Poke:-1},Poke:{Engage:1,Disengage:-1},Dis
 const CP_CLASSES=['Artillery','Control','Midrange','Sustain','Tanks','Assassin'];
 const CP_ALIAS={artillery:'Artillery',control:'Control',controls:'Control',midrange:'Midrange',sustain:'Sustain',tank:'Tanks',tanks:'Tanks',assassin:'Assassin',assassins:'Assassin'};
 const classesOf=d=>[...new Set((d?d.tags:[]).map(t=>CP_ALIAS[t.toLowerCase().replace(/[^a-z]/g,'')]).filter(Boolean))];
+function clearRank(){if(F.rank){F.mode=F.rank.prev.mode;F.laneMode=F.rank.prev.laneMode;F.rank=null}}
 function rankScore(id){
   if(!F.rank)return null;
   const cl=classesOf(state.champs[id]);
@@ -595,8 +606,9 @@ function runCounterpick(enemy,team,pos){
   const vals=Object.values(themes);
   let ticked=[];
   if(!vals.every(v=>v===vals[0])){const max=Math.max(...vals);ticked=STYLE_IDS.filter(x=>themes[x]===max)}
-  F.styles=new Set(ticked);F.lanes=new Set([pos]);F.mode='all';
-  F.rank={team,pos,themes,ticked,classes,enemy:enemy.map(c=>c.name)};
+  const prev=F.rank?F.rank.prev:{mode:F.mode,laneMode:F.laneMode};
+  F.styles=new Set(ticked);F.lanes=new Set([pos]);F.mode='any';F.laneMode='all';
+  F.rank={team,pos,themes,ticked,classes,enemy:enemy.map(c=>c.name),prev};
   renderAll();
 }
 const sg=v=>v>0?'+'+v:v<0?'\u2212'+(-v):'0';
@@ -605,11 +617,11 @@ function renderCpBar(){
   if(!F.rank){bar.hidden=true;return}
   bar.hidden=false;const r=F.rank;
   const line=(label,text)=>{const p=mk('div');p.append(mk('b','',label+': '),document.createTextNode(text));return p};
-  bar.append(line('Counterpick',`you are ${r.team} ${r.pos}, facing ${r.enemy.join(', ')}.`));
+  bar.append(line('Counterpick',`you are ${r.team} ${r.pos}, facing ${r.enemy.join(', ')}. Lanes match all, themes and tags match any.`));
   bar.append(line('Themes',STYLE_IDS.map(x=>`${x} ${sg(r.themes[x])}`).join(' \u00b7 ')+(r.ticked.length?`. Ticked ${r.ticked.join(' and ')}.`:'. All equal, so none ticked.')));
   const cl=CP_CLASSES.map((c,i)=>[c,r.classes[c],i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
   bar.append(line('Classes',cl.every(x=>x[1]===0)?'no points. None of the enemy champions has a class tag (Artillery, Control, Midrange, Sustain, Tanks or Assassin), so the list keeps its normal order.':cl.map(x=>`${x[0]} ${x[1]}`).join(' \u00b7 ')+'. Champions are listed by their class points.'));
-  const clr=mk('button','linkbtn','Clear ranking');clr.onclick=()=>{F.rank=null;renderAll()};bar.append(clr);
+  const clr=mk('button','linkbtn','Clear ranking');clr.onclick=()=>{clearRank();renderAll()};bar.append(clr);
 }
 const cpPick={team:null,pos:null};
 function renderCP(){
