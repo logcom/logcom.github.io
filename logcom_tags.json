@@ -185,7 +185,8 @@
         "Midrange"
       ],
       "styles": [
-        "Disengage"
+        "Disengage",
+        "Poke"
       ]
     },
     "Bard": {
@@ -946,8 +947,7 @@
         "Midrange"
       ],
       "styles": [
-        "Engage",
-        "Poke"
+        "Engage"
       ]
     },
     "Lulu": {
