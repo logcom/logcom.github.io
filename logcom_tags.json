@@ -156,7 +156,8 @@
         "Mid"
       ],
       "tags": [
-        "Midrange"
+        "Midrange",
+        "Control"
       ],
       "styles": [
         "Poke"
@@ -181,7 +182,8 @@
         "Mid"
       ],
       "tags": [
-        "Midrange"
+        "Midrange",
+        "Control"
       ],
       "styles": [
         "Disengage",
@@ -293,7 +295,8 @@
       "tags": [
         "Midrange",
         "Tank",
-        "Sustain"
+        "Sustain",
+        "Control"
       ],
       "styles": [
         "Disengage"
@@ -596,7 +599,7 @@
         "Mid"
       ],
       "tags": [
-        "Midrange",
+        "Control",
         "Sustain",
         "Tank"
       ],
@@ -1647,7 +1650,6 @@
         "Bot"
       ],
       "tags": [
-        "Midrange",
         "Control"
       ],
       "styles": [
@@ -1949,7 +1951,8 @@
         "Bot"
       ],
       "tags": [
-        "Midrange"
+        "Midrange",
+        "Control"
       ],
       "styles": [
         "Disengage"
