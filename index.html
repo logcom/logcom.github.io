@@ -618,7 +618,7 @@ function runCounterpick(enemy,team,pos){
   let ticked=[];
   if(!vals.every(v=>v===vals[0])){const max=Math.max(...vals);ticked=STYLE_IDS.filter(x=>themes[x]===max)}
   const prev=F.rank?F.rank.prev:{mode:F.mode,laneMode:F.laneMode};
-  F.styles=new Set(ticked);F.lanes=new Set([pos]);F.mode='any';F.laneMode='all';
+  F.styles=new Set(ticked);F.lanes=new Set([pos]);F.mode='all';F.laneMode='all';
   F.rank={team,pos,themes,ticked,classes,enemy:enemy.map(c=>c.name),prev};
   renderAll();
 }
@@ -628,7 +628,7 @@ function renderCpBar(){
   if(!F.rank){bar.hidden=true;return}
   bar.hidden=false;const r=F.rank;
   const line=(label,text)=>{const p=mk('div');p.append(mk('b','',label+': '),document.createTextNode(text));return p};
-  bar.append(line('Counterpick',`you are ${r.team} ${r.pos}, facing ${r.enemy.join(', ')}. Lanes match all, themes and tags match any.`));
+  bar.append(line('Counterpick',`you are ${r.team} ${r.pos}, facing ${r.enemy.join(', ')}. Lanes, themes and tags are all set to match all.`));
   bar.append(line('Themes',STYLE_IDS.map(x=>`${x} ${sg(r.themes[x])}`).join(' \u00b7 ')+(r.ticked.length?`. Ticked ${r.ticked.join(' and ')}.`:'. All equal, so none ticked.')));
   const cl=CP_CLASSES.map((c,i)=>[c,r.classes[c],i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
   bar.append(line('Classes',cl.every(x=>x[1]===0)?'no points. None of the enemy champions has a class tag (Artillery, Control, Midrange, Sustain, Tanks or Assassin), so the list keeps its normal order.':cl.map(x=>`${x[0]} ${x[1]}`).join(' \u00b7 ')+'. Champions are listed by their class points.'));
