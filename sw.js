@@ -1,4 +1,4 @@
-const V = 'v4';
+const V = 'v5';
 const SHELL = 'shell-' + V;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'default-tags.json'];
 
@@ -48,6 +48,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.hostname === 'ddragon.leagueoflegends.com') {
     e.respondWith(url.pathname.includes('/img/') ? cacheFirst(req, 'champ-img') : networkFirst(req, 'champ-data'));
+  } else if (/\/(logcom_tags|default-tags)\.json$/.test(url.pathname)) {
+    e.respondWith(networkFirst(req, 'tag-files'));
   } else if (url.origin === location.origin) {
     e.respondWith(staleWhileRevalidate(req));
   }

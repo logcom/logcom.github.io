@@ -103,6 +103,7 @@ dialog::backdrop{background:#010a13cc}
     <button class="icon-btn" id="manage">Manage tags</button>
     <button class="icon-btn" id="export">Export</button>
     <button class="icon-btn" id="import">Import</button>
+    <button class="icon-btn" id="logcom">logcom's tags</button>
     <input type="file" id="file" accept="application/json,.json" hidden>
   </div>
   <div class="lanes" id="lanes" role="group" aria-label="Filter by lane"></div>
@@ -412,10 +413,7 @@ $('export').onclick=()=>{
   toast('Exported champion-tags.json');
 };
 $('import').onclick=()=>$('file').click();
-$('file').onchange=async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  let inc;
-  try{inc=clean(JSON.parse(await f.text()))}catch(err){toast('That file is not a valid tag export.');return}
+function applyImport(inc){
   const n=Object.keys(inc.champs).length;
   if(!n&&!inc.customTags.length){toast('That file has no tags in it.');return}
   const replace=confirm(`Import ${n} champions.\n\nOK = replace your current tags\nCancel = merge with your current tags`);
@@ -427,6 +425,20 @@ $('file').onchange=async e=>{
     }
   }
   save();renderAll();toast(replace?'Tags replaced':'Tags merged');
+}
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  let inc;
+  try{inc=clean(JSON.parse(await f.text()))}catch(err){toast('That file is not a valid tag export.');return}
+  applyImport(inc);
+};
+$('logcom').onclick=async()=>{
+  let r;
+  try{r=await fetch('logcom_tags.json',{cache:'no-cache'})}catch(err){toast("Could not load logcom_tags.json. Check your connection.");return}
+  if(!r.ok){toast("logcom_tags.json was not found next to the app.");return}
+  let inc;
+  try{inc=clean(await r.json())}catch(err){toast('logcom_tags.json is not a valid tag export.');return}
+  applyImport(inc);
 };
 
 /* ---------- search ---------- */
