@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Champion Catalogue</title>
+<meta name="theme-color" content="#010a13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Catalogue">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#010a13; --panel:#0a1428; --panel-2:#0f1d36; --line:#3c3223; --line-soft:#1e2a3a;
+  --gold:#c8aa6e; --gold-hi:#f0e6d2; --gold-dim:#8c7a50; --teal:#0ac8b9; --text:#cdbe91; --muted:#7a8696;
+  --serif: "Beaufort for LOL","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:radial-gradient(1200px 500px at 50% -200px,#0b2233 0%,var(--bg) 70%) fixed;color:var(--text);font-family:var(--sans);
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(#010a13f2,#010a13e6);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 14px 8px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-family:var(--serif);font-weight:700;font-size:1.25rem;letter-spacing:.04em;color:var(--gold-hi);margin:0 auto 0 0}
+.search{flex:1 1 180px;max-width:320px;background:var(--panel);border:1px solid var(--line);color:var(--gold-hi);padding:8px 12px;border-radius:2px;font:inherit}
+.search::placeholder{color:var(--muted)}
+.icon-btn{background:var(--panel);border:1px solid var(--line);padding:7px 11px;border-radius:2px;color:var(--gold);font-size:.9rem}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold-hi)}
+.lanes{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.lane{flex:1 0 auto;min-width:78px;padding:9px 14px;background:var(--panel);border:1px solid var(--line);border-radius:2px;font-family:var(--serif);font-size:.98rem;color:var(--gold);transition:background .15s,border-color .15s,color .15s}
+.lane:hover{border-color:var(--gold)}
+.lane[aria-pressed=true]{background:linear-gradient(#1a2a45,#0e1a30);border-color:var(--gold-hi);color:var(--gold-hi);box-shadow:inset 0 -2px 0 var(--teal)}
+.tagbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.chip{padding:4px 11px;border-radius:99px;background:transparent;border:1px solid var(--line);color:var(--text);font-size:.85rem}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#021a1c;font-weight:600}
+.chip.special{border-style:dashed}
+.sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.mode button{background:none;border:0;padding:4px 10px;font-size:.8rem;color:var(--muted)}
+.mode button[aria-pressed=true]{background:var(--line);color:var(--gold-hi)}
+.linkbtn{background:none;border:0;color:var(--gold-dim);text-decoration:underline;font-size:.85rem;padding:4px}
+.linkbtn:hover{color:var(--gold-hi)}
+.status{display:flex;justify-content:space-between;gap:10px;padding:10px 16px 0;font-size:.85rem;color:var(--muted)}
+main{padding:10px 14px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px 8px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px 10px}}
+.tile{position:relative;background:none;border:0;padding:0;text-align:center;color:var(--text)}
+.tile .frame{display:block;aspect-ratio:1;border:2px solid var(--gold-dim);background:#000;overflow:hidden;transition:border-color .12s,transform .12s}
+.tile img{width:100%;height:100%;display:block;object-fit:cover}
+.tile:hover .frame{border-color:var(--gold-hi);transform:translateY(-2px)}
+.tile .nm{display:block;margin-top:4px;font-size:.74rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.done .frame{border-color:var(--teal)}
+.tile.done::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;background:var(--teal);transform:rotate(45deg);box-shadow:0 0 0 1px #021a1c}
+.empty{padding:50px 10px;text-align:center;color:var(--muted)}
+.empty b{display:block;font-family:var(--serif);color:var(--gold);font-size:1.1rem;margin-bottom:6px}
+dialog{border:1px solid var(--gold);background:var(--panel);color:var(--text);padding:0;width:min(520px,94vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px #000c}
+dialog::backdrop{background:#010a13cc}
+.dhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.dhead img{width:56px;height:56px;border:2px solid var(--gold)}
+.dhead h2{margin:0 auto 0 0;font-family:var(--serif);font-size:1.4rem;color:var(--gold-hi)}
+.dbody{padding:14px 16px}
+.dbody h3{margin:14px 0 8px;font-family:var(--serif);font-weight:400;font-size:1rem;color:var(--gold)}
+.dbody h3:first-child{margin-top:0}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.addtag{display:flex;gap:6px;margin-top:10px}
+.addtag input{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--gold-hi);padding:7px 10px;font:inherit;border-radius:2px}
+.dfoot{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.primary{background:linear-gradient(#c8aa6e,#9b7f45);color:#1a1409;border:0;padding:8px 20px;font-weight:600;border-radius:2px}
+.hint{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.taglist{list-style:none;margin:0;padding:0}
+.taglist li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+.taglist .n{margin-right:auto;color:var(--gold-hi)}
+.taglist .c{color:var(--muted);font-size:.85rem}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--panel-2);border:1px solid var(--gold);padding:9px 16px;border-radius:2px;color:var(--gold-hi);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Champion catalogue</h1>
+    <input id="q" class="search" type="search" placeholder="Search champions" aria-label="Search champions" autocomplete="off">
+    <button class="icon-btn" id="manage">Manage tags</button>
+    <button class="icon-btn" id="export">Export</button>
+    <button class="icon-btn" id="import">Import</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </div>
+  <div class="lanes" id="lanes" role="group" aria-label="Filter by lane"></div>
+  <div class="tagbar" id="tags" role="group" aria-label="Filter by tag"></div>
+</header>
+<div class="status"><span id="count"></span><span id="progress"></span></div>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><b>No champions match</b>Remove a filter to see more.</div>
+</main>
+
+<dialog id="editor" aria-labelledby="edname">
+  <div class="dhead">
+    <img id="edimg" alt="">
+    <h2 id="edname"></h2>
+    <button class="icon-btn" id="prev" aria-label="Previous champion">‹</button>
+    <button class="icon-btn" id="next" aria-label="Next champion">›</button>
+  </div>
+  <div class="dbody">
+    <h3>Lanes</h3>
+    <div class="row" id="edlanes"></div>
+    <h3>Tags</h3>
+    <div class="row" id="edtags"></div>
+    <div class="addtag">
+      <input id="newtag" placeholder="New tag, e.g. Hard engage" maxlength="30" aria-label="New tag name">
+      <button class="icon-btn" id="addtag">Add tag</button>
+    </div>
+    <p class="hint">Arrow keys move to the next or previous champion in your current filter.</p>
+  </div>
+  <div class="dfoot"><button class="icon-btn" id="clearchamp">Clear this champion</button><button class="primary" id="done">Done</button></div>
+</dialog>
+
+<dialog id="manager" aria-labelledby="mgh">
+  <div class="dhead"><h2 id="mgh">Manage tags</h2></div>
+  <div class="dbody"><ul class="taglist" id="mglist"></ul><p class="hint" id="mghint"></p></div>
+  <div class="dfoot"><span></span><button class="primary" id="mgdone">Done</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const LANES=['Top','Jungle','Mid','Bot','Support'];
+const STORE='lolCatalogue.v1', CCACHE='lolCatalogue.champs';
+const DD='https://ddragon.leagueoflegends.com';
+let state={champs:{},customTags:[]};
+let champs=[], version='';
+const F={lanes:new Set(),tags:new Set(),mode:'all',untagged:false,q:''};
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const data=id=>state.champs[id]||(state.champs[id]={lanes:[],tags:[]});
+const isDone=id=>{const d=state.champs[id];return !!d&&(d.lanes.length||d.tags.length)>0};
+
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){toast('Could not save. Browser storage may be full or blocked.')}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+function allTags(){const s=new Set(state.customTags);for(const d of Object.values(state.champs))d.tags.forEach(t=>s.add(t));return [...s].sort((a,b)=>a.localeCompare(b))}
+function clean(raw){
+  const out={champs:{},customTags:[]};
+  if(raw&&typeof raw==='object'){
+    if(Array.isArray(raw.customTags))out.customTags=raw.customTags.filter(t=>typeof t==='string');
+    for(const [id,d] of Object.entries(raw.champs||{})){
+      if(!d)continue;
+      out.champs[id]={lanes:(d.lanes||[]).filter(l=>LANES.includes(l)),tags:(d.tags||[]).filter(t=>typeof t==='string')};
+    }
+  }
+  return out;
+}
+
+/* ---------- champion data ---------- */
+async function loadChamps(){
+  let cached=null;
+  try{cached=JSON.parse(localStorage.getItem(CCACHE))}catch(e){}
+  if(cached&&cached.list){champs=cached.list;version=cached.version;renderAll()}
+  try{
+    const v=await (await fetch(DD+'/api/versions.json')).json();
+    if(!cached||cached.version!==v[0]){
+      const j=await (await fetch(`${DD}/cdn/${v[0]}/data/en_US/champion.json`)).json();
+      champs=Object.values(j.data).map(c=>({id:c.id,name:c.name,img:c.image.full})).sort((a,b)=>a.name.localeCompare(b.name));
+      version=v[0];
+      try{localStorage.setItem(CCACHE,JSON.stringify({version,list:champs}))}catch(e){}
+      renderAll();
+    }
+  }catch(e){
+    if(!champs.length){$('empty').hidden=false;$('empty').innerHTML='<b>Could not load champions</b>Check your connection and reload. After one successful load the list works offline.'}
+  }
+}
+const icon=c=>`${DD}/cdn/${version}/img/champion/${c.img}`;
+
+/* ---------- filtering ---------- */
+function matches(c){
+  const d=state.champs[c.id]||{lanes:[],tags:[]};
+  if(F.q&&!norm(c.name).includes(F.q))return false;
+  if(F.untagged&&(d.lanes.length||d.tags.length))return false;
+  if(F.lanes.size&&!d.lanes.some(l=>F.lanes.has(l)))return false;
+  if(F.tags.size){
+    const sel=[...F.tags];
+    if(!(F.mode==='all'?sel.every(t=>d.tags.includes(t)):sel.some(t=>d.tags.includes(t))))return false;
+  }
+  return true;
+}
+const filtered=()=>champs.filter(matches);
+
+/* ---------- rendering ---------- */
+function mk(tag,cls,text,attrs){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
+function renderLanes(){
+  const box=$('lanes');box.replaceChildren();
+  for(const l of LANES){
+    const b=mk('button','lane',l,{'aria-pressed':F.lanes.has(l)});
+    b.onclick=()=>{F.lanes.has(l)?F.lanes.delete(l):F.lanes.add(l);renderAll()};
+    box.append(b);
+  }
+}
+function renderTags(){
+  const box=$('tags');box.replaceChildren();
+  const un=mk('button','chip special','Not catalogued yet',{'aria-pressed':F.untagged});
+  un.onclick=()=>{F.untagged=!F.untagged;renderAll()};
+  box.append(un,mk('span','sep'));
+  const tags=allTags();
+  for(const t of tags){
+    const b=mk('button','chip',t,{'aria-pressed':F.tags.has(t)});
+    b.onclick=()=>{F.tags.has(t)?F.tags.delete(t):F.tags.add(t);renderAll()};
+    box.append(b);
+  }
+  if(!tags.length)box.append(mk('span','',"No tags yet. Open any champion to create your first one.",{style:'color:var(--muted);font-size:.85rem'}));
+  if(F.tags.size>1){
+    const m=mk('span','mode');
+    for(const [k,lbl] of [['all','Match all'],['any','Match any']]){
+      const b=mk('button','',lbl,{'aria-pressed':F.mode===k});
+      b.onclick=()=>{F.mode=k;renderAll()};m.append(b);
+    }
+    box.append(mk('span','sep'),m);
+  }
+  if(F.lanes.size||F.tags.size||F.untagged||F.q){
+    const c=mk('button','linkbtn','Clear filters');
+    c.onclick=()=>{F.lanes.clear();F.tags.clear();F.untagged=false;F.q='';$('q').value='';renderAll()};
+    box.append(c);
+  }
+}
+function renderGrid(){
+  const list=filtered(), g=$('grid');
+  g.replaceChildren();
+  const frag=document.createDocumentFragment();
+  for(const c of list){
+    const b=mk('button','tile'+(isDone(c.id)?' done':''),null,{title:c.name});
+    const fr=mk('span','frame');const im=mk('img');im.src=icon(c);im.alt='';im.loading='lazy';im.width=120;im.height=120;fr.append(im);
+    b.append(fr,mk('span','nm',c.name));
+    b.onclick=()=>openEditor(c.id,list.map(x=>x.id));
+    frag.append(b);
+  }
+  g.append(frag);
+  if(champs.length){$('empty').hidden=list.length>0;if(!list.length)$('empty').innerHTML='<b>No champions match</b>Remove a filter to see more.'}
+  $('count').textContent=champs.length?`Showing ${list.length} of ${champs.length}`:'Loading champions…';
+  const done=champs.filter(c=>isDone(c.id)).length;
+  $('progress').textContent=champs.length?`${done} catalogued`:'';
+}
+function renderAll(){renderLanes();renderTags();renderGrid()}
+
+/* ---------- editor ---------- */
+let nav=[],navIdx=0;
+const cur=()=>champs.find(c=>c.id===nav[navIdx]);
+function openEditor(id,list){
+  nav=list.length?list:[id];navIdx=Math.max(0,nav.indexOf(id));
+  fillEditor();
+  if(!$('editor').open)$('editor').showModal();
+}
+function fillEditor(){
+  const c=cur();if(!c)return;const d=data(c.id);
+  $('edimg').src=icon(c);$('edname').textContent=c.name;
+  const L=$('edlanes');L.replaceChildren();
+  for(const l of LANES){
+    const b=mk('button','lane',l,{'aria-pressed':d.lanes.includes(l),style:'min-width:0;flex:1 1 80px'});
+    b.onclick=()=>{toggle(d.lanes,l);save();fillEditor()};L.append(b);
+  }
+  const T=$('edtags');T.replaceChildren();
+  const tags=allTags();
+  for(const t of tags){
+    const b=mk('button','chip',t,{'aria-pressed':d.tags.includes(t)});
+    b.onclick=()=>{toggle(d.tags,t);save();fillEditor()};T.append(b);
+  }
+  if(!tags.length)T.append(mk('span','',"Add your first tag below.",{style:'color:var(--muted);font-size:.85rem'}));
+  $('prev').disabled=navIdx<=0;$('next').disabled=navIdx>=nav.length-1;
+}
+const toggle=(arr,v)=>{const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)};
+function step(n){const i=navIdx+n;if(i>=0&&i<nav.length){navIdx=i;fillEditor()}}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('done').onclick=()=>$('editor').close();
+$('editor').addEventListener('close',renderAll);
+$('editor').addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);
+});
+$('editor').addEventListener('click',e=>{if(e.target===$('editor'))$('editor').close()});
+function addTag(){
+  const inp=$('newtag'),t=inp.value.trim().replace(/\s+/g,' ');
+  if(!t)return;
+  const existing=allTags().find(x=>x.toLowerCase()===t.toLowerCase());
+  const name=existing||t;
+  if(!existing)state.customTags.push(name);
+  const d=data(cur().id);if(!d.tags.includes(name))d.tags.push(name);
+  inp.value='';save();fillEditor();
+}
+$('addtag').onclick=addTag;
+$('newtag').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTag()}});
+$('clearchamp').onclick=()=>{const c=cur();if(c&&confirm(`Remove all lanes and tags from ${c.name}?`)){delete state.champs[c.id];save();fillEditor()}};
+
+/* ---------- tag manager ---------- */
+function renderManager(){
+  const ul=$('mglist');ul.replaceChildren();
+  const tags=allTags();
+  $('mghint').textContent=tags.length?'':'You have no tags yet. Create one from any champion.';
+  for(const t of tags){
+    const n=Object.values(state.champs).filter(d=>d.tags.includes(t)).length;
+    const li=mk('li');
+    const ren=mk('button','icon-btn','Rename'),del=mk('button','icon-btn','Delete');
+    ren.onclick=()=>renameTag(t);del.onclick=()=>deleteTag(t,n);
+    li.append(mk('span','n',t),mk('span','c',`${n} champion${n===1?'':'s'}`),ren,del);
+    ul.append(li);
+  }
+}
+function renameTag(old){
+  const nn=(prompt('Rename tag',old)||'').trim().replace(/\s+/g,' ');
+  if(!nn||nn===old)return;
+  const clash=allTags().find(x=>x.toLowerCase()===nn.toLowerCase()&&x!==old);
+  const target=clash||nn;
+  state.customTags=[...new Set(state.customTags.map(x=>x===old?target:x))];
+  for(const d of Object.values(state.champs)){
+    if(d.tags.includes(old))d.tags=[...new Set(d.tags.map(x=>x===old?target:x))];
+  }
+  if(F.tags.delete(old))F.tags.add(target);
+  save();renderManager();renderAll();
+}
+function deleteTag(t,n){
+  if(!confirm(`Delete "${t}"${n?` and remove it from ${n} champion${n===1?'':'s'}`:''}?`))return;
+  state.customTags=state.customTags.filter(x=>x!==t);
+  for(const d of Object.values(state.champs))d.tags=d.tags.filter(x=>x!==t);
+  F.tags.delete(t);save();renderManager();renderAll();
+}
+$('manage').onclick=()=>{renderManager();$('manager').showModal()};
+$('mgdone').onclick=()=>$('manager').close();
+$('manager').addEventListener('click',e=>{if(e.target===$('manager'))$('manager').close()});
+
+/* ---------- export / import ---------- */
+$('export').onclick=()=>{
+  const out={app:'champion-catalogue',version:1,exported:new Date().toISOString(),customTags:state.customTags,champs:{}};
+  for(const [id,d] of Object.entries(state.champs))if(d.lanes.length||d.tags.length)out.champs[id]=d;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+  const a=mk('a','',null,{href:url,download:'champion-tags.json'});document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  toast('Exported champion-tags.json');
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  let inc;
+  try{inc=clean(JSON.parse(await f.text()))}catch(err){toast('That file is not a valid tag export.');return}
+  const n=Object.keys(inc.champs).length;
+  if(!n&&!inc.customTags.length){toast('That file has no tags in it.');return}
+  const replace=confirm(`Import ${n} champions.\n\nOK = replace your current tags\nCancel = merge with your current tags`);
+  if(replace){state=inc}else{
+    state.customTags=[...new Set([...state.customTags,...inc.customTags])];
+    for(const [id,d] of Object.entries(inc.champs)){
+      const m=data(id);m.lanes=[...new Set([...m.lanes,...d.lanes])];m.tags=[...new Set([...m.tags,...d.tags])];
+    }
+  }
+  save();renderAll();toast(replace?'Tags replaced':'Tags merged');
+};
+
+/* ---------- search ---------- */
+$('q').addEventListener('input',e=>{F.q=norm(e.target.value);renderGrid();renderTags()});
+
+/* ---------- start ---------- */
+async function init(){
+  let raw=null;
+  try{raw=JSON.parse(localStorage.getItem(STORE))}catch(e){}
+  if(raw){state=clean(raw)}
+  else{
+    // First run: start from the shared default catalogue if one ships with the app.
+    try{const r=await fetch('default-tags.json',{cache:'no-cache'});if(r.ok){state=clean(await r.json());save()}}catch(e){}
+  }
+  renderAll();
+  loadChamps();
+}
+init();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
