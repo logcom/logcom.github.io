@@ -39,6 +39,7 @@
         "Assassin"
       ],
       "styles": [
+        "Poke",
         "Engage"
       ]
     },
@@ -170,6 +171,7 @@
         "Assassin"
       ],
       "styles": [
+        "Poke",
         "Engage"
       ]
     },
@@ -382,10 +384,12 @@
         "Mid"
       ],
       "tags": [
-        "Assassin"
+        "Assassin",
+        "Control",
       ],
       "styles": [
-        "Engage"
+        "Engage",
+        "Disengage"
       ]
     },
     "Elise": {
@@ -941,7 +945,8 @@
         "Midrange"
       ],
       "styles": [
-        "Engage"
+        "Engage",
+        "Poke"
       ]
     },
     "Lulu": {
