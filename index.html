@@ -137,6 +137,7 @@ dialog::backdrop{background:#010a13cc}
     <button class="icon-btn" id="export">Export</button>
     <button class="icon-btn" id="import">Import</button>
     <button class="icon-btn" id="logcom">logcom's tags</button>
+    <button class="icon-btn" id="clearall">clear all</button>
     <input type="file" id="file" accept="application/json,.json" hidden>
   </div>
   <div class="lanes" id="lanes" role="group" aria-label="Filter by lane"></div>
@@ -221,7 +222,7 @@ const classIcon=id=>`classicons/${id}.svg`;
 const legacyStyle=t=>STYLE_IDS.find(x=>x.toLowerCase()===String(t).trim().toLowerCase());
 const STORE='lolCatalogue.v1', CCACHE='lolCatalogue.champs';
 const DD='https://ddragon.leagueoflegends.com';
-let state={champs:{},customTags:[],tagIcons:{},splits:{},formSplit:{}};
+let state={champs:{},customTags:[],tagIcons:{},splits:{},formSplit:{Kayn:true}};
 let champs=[], version='';
 const F={lanes:new Set(),styles:new Set(),tags:new Set(),mode:'all',laneMode:'all',untagged:false,q:'',rank:null};
 const $=id=>document.getElementById(id);
@@ -232,8 +233,9 @@ const isDone=id=>{const d=state.champs[id];return !!d&&(d.lanes.length+d.tags.le
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){toast('Could not save. Browser storage may be full or blocked.')}}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 function allTags(){const s=new Set(state.customTags);for(const d of Object.values(state.champs))d.tags.forEach(t=>s.add(t));return [...s].sort((a,b)=>a.localeCompare(b))}
+const allFormsOn=()=>Object.fromEntries(Object.keys(FORMS).map(k=>[k,true]));
 function clean(raw){
-  const out={champs:{},customTags:[],tagIcons:{},splits:{},formSplit:{}};
+  const out={champs:{},customTags:[],tagIcons:{},splits:{},formSplit:allFormsOn()};
   if(raw&&typeof raw==='object'){
     // Old free-form tags named Engage / Disengage / Poke are moved onto the fixed playstyles.
     if(Array.isArray(raw.customTags))out.customTags=raw.customTags.filter(t=>typeof t==='string'&&!legacyStyle(t));
@@ -252,12 +254,10 @@ function clean(raw){
     }
     const sp=raw.splits&&typeof raw.splits==='object'?raw.splits:{};
     for(const [id,v] of Object.entries(sp))if(v&&!id.includes('~'))out.splits[id]=true;
-    const fs=raw.formSplit&&typeof raw.formSplit==='object'?raw.formSplit:null;
-    if(fs){for(const [id,v] of Object.entries(fs))if(v&&FORMS[id])out.formSplit[id]=true}
-    else{
-      // Files from the build where Kayn was always two forms: keep showing the forms if they hold any data.
-      const has=id=>{const d=out.champs[id];return !!d&&(d.lanes.length+d.tags.length+d.styles.length)>0};
-      if((has('KaynRhaast')||has('KaynShadowAssassin'))&&!has('Kayn'))out.formSplit.Kayn=true;
+    // Forms (Kayn as Rhaast and Shadow Assassin) are on by default. A saved file with its own formSplit entry keeps its choice.
+    if(raw.formSplit&&typeof raw.formSplit==='object'){
+      out.formSplit={};
+      for(const [id,v] of Object.entries(raw.formSplit))if(v&&FORMS[id])out.formSplit[id]=true;
     }
   }
   return out;
@@ -570,10 +570,10 @@ $('export').onclick=()=>{
   toast('Exported champion-tags.json');
 };
 $('import').onclick=()=>$('file').click();
-function askReplace(n,label){
+function askYesNo(title,text){
   return new Promise(resolve=>{
     const dlg=$('replacedialog');let ok=false;
-    $('rptext').textContent=`${label}: ${n} champion${n===1?'':'s'}. Yes replaces all your current tags with them. No cancels the import.`;
+    $('rph').textContent=title;$('rptext').textContent=text;
     $('rpyes').onclick=()=>{ok=true;dlg.close()};
     $('rpno').onclick=()=>dlg.close();
     dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
@@ -581,6 +581,7 @@ function askReplace(n,label){
     dlg.showModal();
   });
 }
+const askReplace=(n,label)=>askYesNo('Replace all tags?',`${label}: ${n} champion${n===1?'':'s'}. Yes replaces all your current tags with them. No cancels the import.`);
 async function applyImport(inc,label){
   const n=Object.keys(inc.champs).length;
   if(!n&&!inc.customTags.length){toast('That file has no tags in it.');return}
@@ -602,6 +603,20 @@ $('logcom').onclick=async()=>{
   try{inc=clean(await r.json())}catch(err){toast('logcom_tags.json is not a valid tag export.');return}
   applyImport(inc,"logcom's tags");
 };
+
+async function clearAll(){
+  const ok=await askYesNo('Clear all?','This deletes every tag you made and removes all playstyles from every champion (the playstyle buttons stay). It merges every AP and AD split back into one portrait and separates Kayn into his two forms. Your lanes are kept. This cannot be undone, so export first if you want a backup.');
+  if(!ok)return;
+  for(const [id,d] of Object.entries(state.champs)){
+    d.tags=[];d.styles=[];
+    if(!d.lanes.length)delete state.champs[id];
+  }
+  state.customTags=[];state.tagIcons={};state.splits={};state.formSplit=allFormsOn();
+  draft.slots=draft.slots.map(id=>id&&id.includes('~')?id.split('~')[0]:id);saveDraft();
+  F.tags.clear();clearRank();
+  save();rebuild();renderAll();toast('Everything cleared');
+}
+$('clearall').onclick=clearAll;
 
 /* ---------- search ---------- */
 $('q').addEventListener('input',e=>{F.q=norm(e.target.value);renderGrid();renderTags()});
