@@ -99,6 +99,10 @@ body.live .draftpanel{display:block;position:sticky;top:var(--hh,120px);align-se
 .cpbtn.lit:hover{box-shadow:0 0 18px #0ac8b9aa}
 .cpbar{margin:8px 14px 0;padding:8px 12px;background:var(--panel-2);border:1px solid var(--gold-dim);font-size:.82rem;line-height:1.55}
 .cpbar b{color:var(--gold-hi);font-weight:600}
+.vtag{position:absolute;left:5px;top:5px;display:flex;align-items:center;gap:3px;padding:1px 4px 1px 4px;background:rgba(1,10,19,.88);box-shadow:0 0 0 1px var(--gold-dim);border-radius:2px;font:700 .66rem/1 var(--sans);color:var(--gold-hi);pointer-events:none}
+.vtag img{width:15px;height:15px;display:block}
+.look-rhaast{filter:sepia(.9) saturate(3.2) hue-rotate(-38deg) brightness(.95)}
+.look-shadow{filter:hue-rotate(40deg) saturate(1.25) brightness(.9)}
 .tile.picked{opacity:.38;filter:grayscale(.7)}
 dialog{border:1px solid var(--gold);background:var(--panel);color:var(--text);padding:0;width:min(520px,94vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px #000c}
 dialog::backdrop{background:#010a13cc}
@@ -176,6 +180,7 @@ dialog::backdrop{background:#010a13cc}
       <button class="icon-btn" id="addtag">Add tag</button>
     </div>
     <p class="hint">Arrow keys move to the next or previous champion in your current filter.</p>
+    <div class="row" style="margin-top:12px"><button class="icon-btn" id="splitbtn"></button></div>
   </div>
   <div class="dfoot"><button class="icon-btn" id="clearchamp">Clear this champion</button><button class="primary" id="done">Done</button></div>
 </dialog>
@@ -216,7 +221,7 @@ const classIcon=id=>`classicons/${id}.svg`;
 const legacyStyle=t=>STYLE_IDS.find(x=>x.toLowerCase()===String(t).trim().toLowerCase());
 const STORE='lolCatalogue.v1', CCACHE='lolCatalogue.champs';
 const DD='https://ddragon.leagueoflegends.com';
-let state={champs:{},customTags:[],tagIcons:{}};
+let state={champs:{},customTags:[],tagIcons:{},splits:{}};
 let champs=[], version='';
 const F={lanes:new Set(),styles:new Set(),tags:new Set(),mode:'all',laneMode:'all',untagged:false,q:'',rank:null};
 const $=id=>document.getElementById(id);
@@ -228,7 +233,7 @@ function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){t
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 function allTags(){const s=new Set(state.customTags);for(const d of Object.values(state.champs))d.tags.forEach(t=>s.add(t));return [...s].sort((a,b)=>a.localeCompare(b))}
 function clean(raw){
-  const out={champs:{},customTags:[],tagIcons:{}};
+  const out={champs:{},customTags:[],tagIcons:{},splits:{}};
   if(raw&&typeof raw==='object'){
     // Old free-form tags named Engage / Disengage / Poke are moved onto the fixed playstyles.
     if(Array.isArray(raw.customTags))out.customTags=raw.customTags.filter(t=>typeof t==='string'&&!legacyStyle(t));
@@ -245,22 +250,50 @@ function clean(raw){
       }
       out.champs[id]={lanes:(d.lanes||[]).filter(l=>LANES.includes(l)),tags,styles:[...styles]};
     }
+    const sp=raw.splits&&typeof raw.splits==='object'?raw.splits:{};
+    for(const [id,v] of Object.entries(sp))if(v&&!id.includes('~'))out.splits[id]=true;
+    // Kayn is now two entries (Rhaast and Shadow Assassin): his old lanes and tags are carried onto both, once.
+    if(out.champs.Kayn){
+      for(const f of ['KaynRhaast','KaynShadowAssassin'])if(!out.champs[f])out.champs[f]=JSON.parse(JSON.stringify(out.champs.Kayn));
+      delete out.champs.Kayn;
+    }
   }
   return out;
 }
 
 /* ---------- champion data ---------- */
+let baseChamps=[];
+// Champions that are really several characters. Each form gets its own entry; an optional portraits/<id>.png replaces the tinted fallback.
+const FORMS={Kayn:[{id:'KaynRhaast',name:'Kayn Rhaast',look:'rhaast'},{id:'KaynShadowAssassin',name:'Kayn Shadow Assassin',look:'shadow'}]};
+function applyForms(list){
+  const out=[];
+  for(const c of list){
+    if(FORMS[c.id])for(const f of FORMS[c.id])out.push({id:f.id,name:f.name,img:c.img,look:f.look,formId:f.id});
+    else out.push(c);
+  }
+  return out.sort((a,b)=>a.name.localeCompare(b.name));
+}
+// The list actually shown: any champion that was separated into AP and AD is replaced by its two versions.
+function rebuild(){
+  const out=[];
+  for(const c of baseChamps){
+    if(state.splits[c.id])for(const v of ['AP','AD'])out.push({...c,id:`${c.id}~${v}`,name:`${c.name} ${v}`,variant:v,base:c.id});
+    else out.push(c);
+  }
+  champs=out;
+}
 async function loadChamps(){
   let cached=null;
   try{cached=JSON.parse(localStorage.getItem(CCACHE))}catch(e){}
-  if(cached&&cached.list){champs=cached.list;version=cached.version;renderAll()}
+  if(cached&&cached.list){baseChamps=applyForms(cached.list);rebuild();version=cached.version;renderAll()}
   try{
     const v=await (await fetch(DD+'/api/versions.json')).json();
     if(!cached||cached.version!==v[0]){
       const j=await (await fetch(`${DD}/cdn/${v[0]}/data/en_US/champion.json`)).json();
-      champs=Object.values(j.data).map(c=>({id:c.id,name:c.name,img:c.image.full})).sort((a,b)=>a.name.localeCompare(b.name));
+      const list=Object.values(j.data).map(c=>({id:c.id,name:c.name,img:c.image.full})).sort((a,b)=>a.name.localeCompare(b.name));
+      baseChamps=applyForms(list);rebuild();
       version=v[0];
-      try{localStorage.setItem(CCACHE,JSON.stringify({version,list:champs}))}catch(e){}
+      try{localStorage.setItem(CCACHE,JSON.stringify({version,list}))}catch(e){}
       renderAll();
     }
   }catch(e){
@@ -268,6 +301,15 @@ async function loadChamps(){
   }
 }
 const icon=c=>`${DD}/cdn/${version}/img/champion/${c.img}`;
+const noOverride=new Set();
+function setPortrait(im,c){
+  im.classList.remove('look-rhaast','look-shadow');im.onerror=null;
+  const dd=icon(c);
+  const fallback=()=>{im.onerror=null;im.src=dd;if(c.look)im.classList.add('look-'+c.look)};
+  if(c.formId&&!noOverride.has(c.formId)){im.onerror=()=>{noOverride.add(c.formId);fallback()};im.src=`portraits/${c.formId}.png`}
+  else if(c.formId)fallback();
+  else im.src=dd;
+}
 
 /* ---------- filtering ---------- */
 function matches(c){
@@ -353,8 +395,13 @@ function badgesFor(id){
 }
 function makeFrame(c){
   const fr=mk('span','frame');const bd=borderFor(c.id);if(bd)fr.style.setProperty('--bd',bd);
-  const im=mk('img');im.src=icon(c);im.alt='';im.loading='lazy';im.width=120;im.height=120;fr.append(im);
+  const im=mk('img');setPortrait(im,c);im.alt='';im.loading='lazy';im.width=120;im.height=120;fr.append(im);
   const bg=badgesFor(c.id);if(bg)fr.append(bg);
+  if(c.variant){
+    const t=mk('span','vtag',c.variant);
+    t.append(mk('img',null,null,{src:`${DD}/cdn/${version}/img/item/${c.variant==='AP'?1052:1036}.png`,alt:''}));
+    fr.append(t);
+  }
   return fr;
 }
 function borderFor(id){
@@ -394,7 +441,8 @@ function openEditor(id,list){
 }
 function fillEditor(){
   const c=cur();if(!c)return;const d=data(c.id);
-  $('edimg').src=icon(c);$('edname').textContent=c.name;
+  setPortrait($('edimg'),c);$('edname').textContent=c.name;
+  $('splitbtn').textContent=c.variant?'Merge back into one':'Separate into AP and AD';
   const L=$('edlanes');L.replaceChildren();
   for(const l of LANES){
     const b=mk('button','lane',l,{'aria-pressed':d.lanes.includes(l),style:'min-width:0;flex:1 1 80px'});
@@ -416,6 +464,18 @@ function fillEditor(){
 }
 const toggle=(arr,v)=>{const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)};
 function step(n){const i=navIdx+n;if(i>=0&&i<nav.length){navIdx=i;fillEditor()}}
+function splitChamp(c){
+  state.splits[c.id]=true;save();rebuild();
+  nav.splice(navIdx,1,c.id+'~AP',c.id+'~AD');
+  fillEditor();
+}
+function mergeBack(c){
+  const b=c.base;
+  if(!confirm(`Merge ${c.name.replace(/ (AP|AD)$/,'')} back into one portrait? The tags you gave its AP and AD versions will be discarded.`))return;
+  delete state.splits[b];delete state.champs[b+'~AP'];delete state.champs[b+'~AD'];
+  save();rebuild();$('editor').close();
+}
+$('splitbtn').onclick=()=>{const c=cur();if(c)c.variant?mergeBack(c):splitChamp(c)};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('done').onclick=()=>$('editor').close();
 $('editor').addEventListener('close',renderAll);
@@ -488,7 +548,7 @@ $('manager').addEventListener('click',e=>{if(e.target===$('manager'))$('manager'
 
 /* ---------- export / import ---------- */
 $('export').onclick=()=>{
-  const out={app:'champion-catalogue',version:1,exported:new Date().toISOString(),customTags:state.customTags,tagIcons:Object.fromEntries(Object.entries(state.tagIcons).filter(([t])=>allTags().includes(t))),champs:{}};
+  const out={app:'champion-catalogue',version:1,exported:new Date().toISOString(),customTags:state.customTags,splits:state.splits,tagIcons:Object.fromEntries(Object.entries(state.tagIcons).filter(([t])=>allTags().includes(t))),champs:{}};
   for(const [id,d] of Object.entries(state.champs))if(d.lanes.length||d.tags.length||d.styles.length)out.champs[id]=d;
   const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
   const a=mk('a','',null,{href:url,download:'champion-tags.json'});document.body.append(a);a.click();a.remove();
@@ -511,7 +571,7 @@ async function applyImport(inc,label){
   const n=Object.keys(inc.champs).length;
   if(!n&&!inc.customTags.length){toast('That file has no tags in it.');return}
   if(!await askReplace(n,label))return;
-  state=inc;
+  state=inc;rebuild();
   save();renderAll();toast('Tags replaced');
 }
 $('file').onchange=async e=>{
@@ -619,6 +679,7 @@ function runCounterpick(enemy,team,pos){
   if(!vals.every(v=>v===vals[0])){const max=Math.max(...vals);ticked=STYLE_IDS.filter(x=>themes[x]===max)}
   const prev=F.rank?F.rank.prev:{mode:F.mode,laneMode:F.laneMode};
   F.styles=new Set(ticked);F.lanes=new Set([pos]);F.mode='all';F.laneMode='all';
+  for(const t of [...F.tags])if(CP_ALIAS[t.toLowerCase().replace(/[^a-z]/g,'')])F.tags.delete(t);
   F.rank={team,pos,themes,ticked,classes,enemy:enemy.map(c=>c.name),prev};
   renderAll();
 }
