@@ -478,6 +478,8 @@ function mergeBack(c){
   save();rebuild();$('editor').close();
 }
 $('splitbtn').onclick=()=>{const c=cur();if(c)c.variant?mergeBack(c):splitChamp(c)};
+// Easter egg: merging Kayn's forms plays KaynEasterEgg.ogg from the app folder. Fails silently if the file is missing.
+function playEgg(){try{const a=new Audio('KaynEasterEgg.ogg');a.play().catch(()=>{})}catch(e){}}
 $('kaynbtn').onclick=()=>{
   const c=cur();if(!c||c.variant)return;
   if(FORMS[c.id]){
@@ -485,6 +487,7 @@ $('kaynbtn').onclick=()=>{
     nav.splice(navIdx,1,...FORMS[c.id].map(f=>f.id));fillEditor();
   }else if(c.formOf){
     delete state.formSplit[c.formOf];save();rebuild();$('editor').close();
+    playEgg();
   }
 };
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
