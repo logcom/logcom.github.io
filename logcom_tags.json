@@ -1,7 +1,7 @@
 {
   "app": "champion-catalogue",
   "version": 1,
-  "exported": "2026-12-15T04:10:58.576Z",
+  "exported": "2026-12-16T00:37:51.601Z",
   "customTags": [
     "Sustain",
     "Midrange",
@@ -10,6 +10,13 @@
     "Control",
     "Artillery"
   ],
+  "splits": {
+    "Shaco": true,
+    "Kaisa": true,
+    "Ezreal": true,
+    "Twitch": true,
+    "Udyr": true
+  },
   "tagIcons": {
     "Artillery": "marksman",
     "Assassin": "slayer",
@@ -796,20 +803,6 @@
         "Midrange"
       ],
       "styles": [
-        "Disengage"
-      ]
-    },
-    "Kayn": {
-      "lanes": [
-        "Jungle"
-      ],
-      "tags": [
-        "Tank",
-        "Sustain",
-        "Assassin"
-      ],
-      "styles": [
-        "Engage",
         "Disengage"
       ]
     },
@@ -1610,7 +1603,6 @@
       "tags": [
         "Assassin",
         "Sustain",
-        "Midrange",
         "Tank"
       ],
       "styles": [
@@ -2141,6 +2133,148 @@
       "styles": [
         "Disengage",
         "Poke"
+      ]
+    },
+    "KaynRhaast": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Tank",
+        "Sustain",
+        "Midrange"
+      ],
+      "styles": [
+        "Disengage"
+      ]
+    },
+    "KaynShadowAssassin": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Shaco~AP": {
+      "lanes": [
+        "Jungle",
+        "Support"
+      ],
+      "tags": [
+        "Control"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Shaco~AD": {
+      "lanes": [
+        "Jungle"
+      ],
+      "tags": [
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Kaisa~AP": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Kaisa~AD": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Assassin",
+        "Midrange"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Ezreal~AP": {
+      "lanes": [
+        "Bot",
+        "Mid"
+      ],
+      "tags": [
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Ezreal~AD": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange",
+        "Artillery"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Twitch~AP": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Control"
+      ],
+      "styles": [
+        "Poke"
+      ]
+    },
+    "Twitch~AD": {
+      "lanes": [
+        "Bot"
+      ],
+      "tags": [
+        "Midrange",
+        "Assassin"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Udyr~AP": {
+      "lanes": [
+        "Jungle",
+        "Top"
+      ],
+      "tags": [
+        "Control",
+        "Sustain",
+        "Tank"
+      ],
+      "styles": [
+        "Engage"
+      ]
+    },
+    "Udyr~AD": {
+      "lanes": [],
+      "tags": [
+        "Midrange",
+        "Tank",
+        "Sustain"
+      ],
+      "styles": [
+        "Engage"
       ]
     }
   }
