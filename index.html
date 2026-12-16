@@ -138,6 +138,7 @@ dialog::backdrop{background:#010a13cc}
     <button class="icon-btn" id="import">Import</button>
     <button class="icon-btn" id="logcom">logcom's tags</button>
     <button class="icon-btn" id="clearall">clear all</button>
+    <button class="icon-btn" id="fetchlanes">Fetch Riot lanes</button>
     <input type="file" id="file" accept="application/json,.json" hidden>
   </div>
   <div class="lanes" id="lanes" role="group" aria-label="Filter by lane"></div>
@@ -617,6 +618,55 @@ async function clearAll(){
   save();rebuild();renderAll();toast('Everything cleared');
 }
 $('clearall').onclick=clearAll;
+
+/* ---------- Riot's lane assignments ---------- */
+// The League client's champion positions, as mirrored by the League Wiki's ChampionData module ("client_positions").
+const WIKI='https://wiki.leagueoflegends.com/en-us/';
+const POS_MAP={Top:'Top',Jungle:'Jungle',Middle:'Mid',Bottom:'Bot',Support:'Support'};
+async function fetchWikiLua(){
+  const tries=[
+    async()=>{const r=await fetch(WIKI+'api.php?action=query&prop=revisions&rvprop=content&rvslots=main&titles=Module:ChampionData/data&format=json&formatversion=2&origin=*');if(!r.ok)throw 0;const j=await r.json();return j.query.pages[0].revisions[0].slots.main.content},
+    async()=>{const r=await fetch(WIKI+'index.php?title=Module:ChampionData/data&action=raw');if(!r.ok)throw 0;return await r.text()},
+  ];
+  for(const t of tries){try{const lua=await t();if(lua&&lua.includes('client_positions'))return lua}catch(e){}}
+  return null;
+}
+function parseWikiPositions(lua){
+  const out=[],starts=[],re=/^  \["([^"]+)"\]\s*=\s*\{/gm;let m;
+  while((m=re.exec(lua)))starts.push({name:m[1],at:m.index});
+  starts.forEach((st,i)=>{
+    const chunk=lua.slice(st.at,i+1<starts.length?starts[i+1].at:undefined);
+    const api=/\["apiname"\]\s*=\s*"([^"]+)"/.exec(chunk),pos=/\["client_positions"\]\s*=\s*\{([^}]*)\}/.exec(chunk);
+    if(!pos)return;
+    const lanes=[...new Set([...pos[1].matchAll(/"([^"]+)"/g)].map(x=>POS_MAP[x[1]]).filter(Boolean))].sort((a,b)=>LANES.indexOf(a)-LANES.indexOf(b));
+    if(lanes.length)out.push({name:st.name,api:api?api[1]:'',lanes});
+  });
+  return out;
+}
+async function fetchRiotLanes(){
+  const btn=$('fetchlanes');btn.disabled=true;toast('Fetching Riot\'s lanes...');
+  try{
+    if(!baseChamps.length){toast('The champion list has not loaded yet.');return}
+    const lua=await fetchWikiLua();
+    if(!lua){toast('Could not reach the League Wiki. The browser may have blocked it, or you are offline.');return}
+    const entries=parseWikiPositions(lua),found=new Map();
+    for(const e of entries){
+      const c=baseChamps.find(x=>x.id===e.api)||baseChamps.find(x=>norm(x.name)===norm(e.name));
+      if(c&&!found.has(c.id))found.set(c.id,e.lanes);
+    }
+    if(!found.size){toast('Found no lane data in the wiki response.');return}
+    const ok=await askYesNo('Replace lanes?',`Riot's client lane positions were found for ${found.size} of ${baseChamps.length} champions (from the League Wiki's copy of the client data). Yes replaces the lanes on those champions, including hidden AP/AD versions and Kayn's forms. Tags and playstyles are not touched. No cancels.`);
+    if(!ok)return;
+    const visible=new Set(champs.map(c=>c.id));
+    for(const [id,lanes] of found){
+      const ids=[id,id+'~AP',id+'~AD'];
+      for(const f of (FORMS[id]||[]))ids.push(f.id,f.id+'~AP',f.id+'~AD');
+      for(const t of ids)if(t===id||visible.has(t)||state.champs[t])data(t).lanes=[...lanes];
+    }
+    save();renderAll();toast(`Lanes updated for ${found.size} champions`);
+  }finally{btn.disabled=false}
+}
+$('fetchlanes').onclick=fetchRiotLanes;
 
 /* ---------- search ---------- */
 $('q').addEventListener('input',e=>{F.q=norm(e.target.value);renderGrid();renderTags()});
