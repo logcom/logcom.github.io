@@ -180,7 +180,7 @@ dialog::backdrop{background:#010a13cc}
       <button class="icon-btn" id="addtag">Add tag</button>
     </div>
     <p class="hint">Arrow keys move to the next or previous champion in your current filter.</p>
-    <div class="row" style="margin-top:12px"><button class="icon-btn" id="splitbtn"></button></div>
+    <div class="row" style="margin-top:12px"><button class="icon-btn" id="splitbtn"></button><button class="icon-btn" id="kaynbtn" hidden></button></div>
   </div>
   <div class="dfoot"><button class="icon-btn" id="clearchamp">Clear this champion</button><button class="primary" id="done">Done</button></div>
 </dialog>
@@ -221,7 +221,7 @@ const classIcon=id=>`classicons/${id}.svg`;
 const legacyStyle=t=>STYLE_IDS.find(x=>x.toLowerCase()===String(t).trim().toLowerCase());
 const STORE='lolCatalogue.v1', CCACHE='lolCatalogue.champs';
 const DD='https://ddragon.leagueoflegends.com';
-let state={champs:{},customTags:[],tagIcons:{},splits:{}};
+let state={champs:{},customTags:[],tagIcons:{},splits:{},formSplit:{}};
 let champs=[], version='';
 const F={lanes:new Set(),styles:new Set(),tags:new Set(),mode:'all',laneMode:'all',untagged:false,q:'',rank:null};
 const $=id=>document.getElementById(id);
@@ -233,7 +233,7 @@ function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){t
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 function allTags(){const s=new Set(state.customTags);for(const d of Object.values(state.champs))d.tags.forEach(t=>s.add(t));return [...s].sort((a,b)=>a.localeCompare(b))}
 function clean(raw){
-  const out={champs:{},customTags:[],tagIcons:{},splits:{}};
+  const out={champs:{},customTags:[],tagIcons:{},splits:{},formSplit:{}};
   if(raw&&typeof raw==='object'){
     // Old free-form tags named Engage / Disengage / Poke are moved onto the fixed playstyles.
     if(Array.isArray(raw.customTags))out.customTags=raw.customTags.filter(t=>typeof t==='string'&&!legacyStyle(t));
@@ -252,10 +252,12 @@ function clean(raw){
     }
     const sp=raw.splits&&typeof raw.splits==='object'?raw.splits:{};
     for(const [id,v] of Object.entries(sp))if(v&&!id.includes('~'))out.splits[id]=true;
-    // Kayn is now two entries (Rhaast and Shadow Assassin): his old lanes and tags are carried onto both, once.
-    if(out.champs.Kayn){
-      for(const f of ['KaynRhaast','KaynShadowAssassin'])if(!out.champs[f])out.champs[f]=JSON.parse(JSON.stringify(out.champs.Kayn));
-      delete out.champs.Kayn;
+    const fs=raw.formSplit&&typeof raw.formSplit==='object'?raw.formSplit:null;
+    if(fs){for(const [id,v] of Object.entries(fs))if(v&&FORMS[id])out.formSplit[id]=true}
+    else{
+      // Files from the build where Kayn was always two forms: keep showing the forms if they hold any data.
+      const has=id=>{const d=out.champs[id];return !!d&&(d.lanes.length+d.tags.length+d.styles.length)>0};
+      if((has('KaynRhaast')||has('KaynShadowAssassin'))&&!has('Kayn'))out.formSplit.Kayn=true;
     }
   }
   return out;
@@ -263,35 +265,32 @@ function clean(raw){
 
 /* ---------- champion data ---------- */
 let baseChamps=[];
-// Champions that are really several characters. Each form gets its own entry; an optional portraits/<id>.png replaces the tinted fallback.
+// Champions that can be shown as separate characters, switched on and off from the editor (state.formSplit).
+// An optional portraits/<id>.png replaces the tinted fallback portrait.
 const FORMS={Kayn:[{id:'KaynRhaast',name:'Kayn Rhaast',look:'rhaast'},{id:'KaynShadowAssassin',name:'Kayn Shadow Assassin',look:'shadow'}]};
-function applyForms(list){
-  const out=[];
-  for(const c of list){
-    if(FORMS[c.id])for(const f of FORMS[c.id])out.push({id:f.id,name:f.name,img:c.img,look:f.look,formId:f.id});
-    else out.push(c);
-  }
-  return out.sort((a,b)=>a.name.localeCompare(b.name));
-}
-// The list actually shown: any champion that was separated into AP and AD is replaced by its two versions.
+const FORM_LABELS={Kayn:{split:'Separate into Kayn/Rhaast',merge:'Merge into Kayn'}};
+// The list actually shown. Hidden entries keep their data in state.champs, so nothing is lost by splitting or merging.
 function rebuild(){
   const out=[];
   for(const c of baseChamps){
-    if(state.splits[c.id])for(const v of ['AP','AD'])out.push({...c,id:`${c.id}~${v}`,name:`${c.name} ${v}`,variant:v,base:c.id});
-    else out.push(c);
+    const items=FORMS[c.id]&&state.formSplit[c.id]?FORMS[c.id].map(f=>({id:f.id,name:f.name,img:c.img,look:f.look,formId:f.id,formOf:c.id})):[c];
+    for(const it of items){
+      if(state.splits[it.id])for(const v of ['AP','AD'])out.push({...it,id:`${it.id}~${v}`,name:`${it.name} ${v}`,variant:v,base:it.id});
+      else out.push(it);
+    }
   }
   champs=out;
 }
 async function loadChamps(){
   let cached=null;
   try{cached=JSON.parse(localStorage.getItem(CCACHE))}catch(e){}
-  if(cached&&cached.list){baseChamps=applyForms(cached.list);rebuild();version=cached.version;renderAll()}
+  if(cached&&cached.list){baseChamps=cached.list;rebuild();version=cached.version;renderAll()}
   try{
     const v=await (await fetch(DD+'/api/versions.json')).json();
     if(!cached||cached.version!==v[0]){
       const j=await (await fetch(`${DD}/cdn/${v[0]}/data/en_US/champion.json`)).json();
       const list=Object.values(j.data).map(c=>({id:c.id,name:c.name,img:c.image.full})).sort((a,b)=>a.name.localeCompare(b.name));
-      baseChamps=applyForms(list);rebuild();
+      baseChamps=list;rebuild();
       version=v[0];
       try{localStorage.setItem(CCACHE,JSON.stringify({version,list}))}catch(e){}
       renderAll();
@@ -443,6 +442,10 @@ function fillEditor(){
   const c=cur();if(!c)return;const d=data(c.id);
   setPortrait($('edimg'),c);$('edname').textContent=c.name;
   $('splitbtn').textContent=c.variant?'Merge back into one':'Separate into AP and AD';
+  const kb=$('kaynbtn');
+  if(!c.variant&&FORM_LABELS[c.id]){kb.hidden=false;kb.textContent=FORM_LABELS[c.id].split}
+  else if(!c.variant&&c.formOf){kb.hidden=false;kb.textContent=FORM_LABELS[c.formOf].merge}
+  else kb.hidden=true;
   const L=$('edlanes');L.replaceChildren();
   for(const l of LANES){
     const b=mk('button','lane',l,{'aria-pressed':d.lanes.includes(l),style:'min-width:0;flex:1 1 80px'});
@@ -470,12 +473,20 @@ function splitChamp(c){
   fillEditor();
 }
 function mergeBack(c){
-  const b=c.base;
-  if(!confirm(`Merge ${c.name.replace(/ (AP|AD)$/,'')} back into one portrait? The tags you gave its AP and AD versions will be discarded.`))return;
-  delete state.splits[b];delete state.champs[b+'~AP'];delete state.champs[b+'~AD'];
+  // Only hides the AP and AD versions; their categorisations stay in state.champs and in exported files.
+  delete state.splits[c.base];
   save();rebuild();$('editor').close();
 }
 $('splitbtn').onclick=()=>{const c=cur();if(c)c.variant?mergeBack(c):splitChamp(c)};
+$('kaynbtn').onclick=()=>{
+  const c=cur();if(!c||c.variant)return;
+  if(FORMS[c.id]){
+    state.formSplit[c.id]=true;save();rebuild();
+    nav.splice(navIdx,1,...FORMS[c.id].map(f=>f.id));fillEditor();
+  }else if(c.formOf){
+    delete state.formSplit[c.formOf];save();rebuild();$('editor').close();
+  }
+};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('done').onclick=()=>$('editor').close();
 $('editor').addEventListener('close',renderAll);
@@ -548,7 +559,7 @@ $('manager').addEventListener('click',e=>{if(e.target===$('manager'))$('manager'
 
 /* ---------- export / import ---------- */
 $('export').onclick=()=>{
-  const out={app:'champion-catalogue',version:1,exported:new Date().toISOString(),customTags:state.customTags,splits:state.splits,tagIcons:Object.fromEntries(Object.entries(state.tagIcons).filter(([t])=>allTags().includes(t))),champs:{}};
+  const out={app:'champion-catalogue',version:1,exported:new Date().toISOString(),customTags:state.customTags,splits:state.splits,formSplit:state.formSplit,tagIcons:Object.fromEntries(Object.entries(state.tagIcons).filter(([t])=>allTags().includes(t))),champs:{}};
   for(const [id,d] of Object.entries(state.champs))if(d.lanes.length||d.tags.length||d.styles.length)out.champs[id]=d;
   const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
   const a=mk('a','',null,{href:url,download:'champion-tags.json'});document.body.append(a);a.click();a.remove();
